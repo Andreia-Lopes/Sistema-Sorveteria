@@ -117,8 +117,12 @@ async function consultarPrevisao() {
   });
 
   if (!resposta.ok) {
-    throw new Error("Não foi possível consultar a API meteorológica.");
-  }
+  const detalhe = await resposta.text();
+
+  throw new Error(
+    `Open-Meteo respondeu HTTP ${resposta.status}: ${detalhe}`,
+  );
+}
 
   const dados = await resposta.json();
 
