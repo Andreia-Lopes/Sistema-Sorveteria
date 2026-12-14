@@ -20,11 +20,11 @@ function Login(){
 
     try 
     {
-      const resposta = await fetch('http://localhost:3000/api/autenticacao/login', {
+      const resposta = await fetch(`${import.meta.env.VITE_API_URL}/api/autenticacao/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
-    },
+        },
         body: JSON.stringify({
           id: email,
           senha: senha
