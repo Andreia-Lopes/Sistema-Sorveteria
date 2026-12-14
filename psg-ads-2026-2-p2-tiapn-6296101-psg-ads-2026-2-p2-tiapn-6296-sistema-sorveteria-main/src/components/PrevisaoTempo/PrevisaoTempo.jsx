@@ -15,7 +15,7 @@ import {
 
 import "./PrevisaoTempo.css";
 
-const API = "http://localhost:3000/api/clima";
+const API = `${import.meta.env.VITE_API_URL}/api/clima`;
 
 // Seleciona o ícone conforme o código meteorológico
 function IconeClima({ codigo }) {

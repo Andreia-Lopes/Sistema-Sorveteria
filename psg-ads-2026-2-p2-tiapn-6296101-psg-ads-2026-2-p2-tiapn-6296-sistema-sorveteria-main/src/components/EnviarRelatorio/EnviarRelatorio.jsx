@@ -11,7 +11,7 @@ import {
 
 import "./EnviarRelatorio.css";
 
-const API = "http://localhost:3000/api/email/relatorio";
+const API = `${import.meta.env.VITE_API_URL}/api/email/relatorio`;
 
 export default function EnviarRelatorio({ mes, desabilitado = false }) {
   const [modalAberto, setModalAberto] = useState(false);

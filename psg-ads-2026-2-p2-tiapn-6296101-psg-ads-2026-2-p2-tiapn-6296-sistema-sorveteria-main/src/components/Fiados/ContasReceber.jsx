@@ -14,7 +14,7 @@ import {
 
 import "./ContasReceber.css";
 
-const API = "http://localhost:3000/api/financeiro/fiados";
+const API = `${import.meta.env.VITE_API_URL}/api/financeiro/fiados`;
 
 export default function ContasReceber() {
   const [pendencias, setPendencias] = useState([]);

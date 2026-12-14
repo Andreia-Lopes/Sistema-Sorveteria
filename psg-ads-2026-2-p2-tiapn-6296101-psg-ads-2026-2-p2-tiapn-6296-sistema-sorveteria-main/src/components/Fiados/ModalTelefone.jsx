@@ -17,7 +17,7 @@ export default function ModalTelefone({ cliente, fechar, atualizar }) {
 
     try {
       const resposta = await fetch(
-        `http://localhost:3000/api/clientes/${cliente.id_cliente}/telefone`,
+        `${import.meta.env.VITE_API_URL}/api/clientes/${cliente.id_cliente}/telefone`,
         {
           method: "PATCH",
           headers: {

@@ -44,7 +44,7 @@ export default function ModalPagamento({ fiado, fechar, atualizar }) {
 
     try {
       const resposta = await fetch(
-        `http://localhost:3000/api/fiados/${fiado.id_venda}/pagamentos`,
+        `${import.meta.env.VITE_API_URL}/api/fiados/${fiado.id_venda}/pagamentos`,
         {
           method: "POST",
           headers: {
