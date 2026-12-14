@@ -1,0 +1,532 @@
+/* CONTAS A RECEBER */
+
+.contas-receber {
+  background: #fff;
+  border: 1px solid #e8e5df;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #193e33;
+}
+
+.contas-receber *,
+.contas-receber *::before,
+.contas-receber *::after {
+  box-sizing: border-box;
+}
+
+.fiados-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.fiados-cabecalho h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #193e33;
+}
+
+.fiados-cabecalho p {
+  margin: 6px 0 0;
+  color: #727b77;
+  font-size: 14px;
+}
+
+.fiados-atualizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #dbe4dd;
+  background: white;
+  color: #244b3d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fiados-atualizar:hover {
+  background: #edf5ef;
+}
+
+/* INDICADORES */
+
+.fiados-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.fiados-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: #edf5ef;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.fiados-indicador span {
+  font-size: 13px;
+  color: #456052;
+}
+
+.fiados-indicador strong {
+  font-size: 22px;
+  color: #193e33;
+  overflow-wrap: anywhere;
+}
+
+.fiados-alerta {
+  background: #fceced;
+}
+
+.fiados-alerta strong {
+  color: #a13d3d;
+}
+
+/* PESQUISA E FILTROS */
+
+.fiados-filtros {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.fiados-pesquisa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+  padding: 11px 14px;
+  border: 1px solid #d9dedb;
+  border-radius: 9px;
+  color: #6c8176;
+  background: white;
+}
+
+.fiados-pesquisa input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+.fiados-pesquisa:focus-within {
+  outline: 2px solid #46765f;
+}
+
+.fiados-filtros select {
+  padding: 11px 14px;
+  border: 1px solid #d9dedb;
+  border-radius: 9px;
+  background: white;
+  color: #244b3d;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* TABELA */
+
+.fiados-tabela-container {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.fiados-tabela {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.fiados-tabela th {
+  background: #f5f7f5;
+  padding: 15px 12px;
+  text-align: left;
+  color: #456052;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fiados-tabela td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #edf0ed;
+  vertical-align: middle;
+}
+
+.fiados-tabela tbody tr:hover {
+  background: #fafcf9;
+}
+
+.fiados-id {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #758079;
+}
+
+.fiados-vazio {
+  text-align: center;
+  padding: 35px !important;
+  color: #737d76;
+}
+
+.fiados-telefone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.fiados-editar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: #edf4ef;
+  padding: 7px;
+  color: #244b3d;
+  cursor: pointer;
+}
+
+.fiados-editar:hover {
+  background: #d6e8dc;
+}
+
+/* SITUAÇÕES DAS DÍVIDAS */
+
+.fiados-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  font-size: 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fiados-status.atrasado {
+  background: #fce8e8;
+  color: #a12b2b;
+}
+
+.fiados-status.hoje {
+  background: #fff2d4;
+  color: #805500;
+}
+
+.fiados-status.a-vencer {
+  background: #e2f2e7;
+  color: #246440;
+}
+
+.fiados-status.sem-prazo {
+  background: #eeefef;
+  color: #555e59;
+}
+
+/* BOTÕES DE AÇÃO */
+
+.fiados-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fiados-whatsapp,
+.fiados-receber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fiados-whatsapp {
+  background: #237a4b;
+  color: white;
+}
+
+.fiados-whatsapp:hover {
+  background: #195d38;
+}
+
+.fiados-receber {
+  background: #244b3d;
+  color: white;
+}
+
+.fiados-receber:hover {
+  background: #17382e;
+}
+
+.fiados-indisponivel {
+  color: #a13d3d;
+  font-size: 12px;
+}
+
+/* JANELAS DE EDIÇÃO E PAGAMENTO */
+
+.fiados-fundo {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.46);
+  padding: 20px;
+  z-index: 1500;
+}
+
+.fiados-modal {
+  background: white;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+.fiados-modal-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.fiados-modal-topo h2 {
+  margin: 0;
+  color: #193e33;
+  font-size: 22px;
+}
+
+.fiados-modal-topo button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 7px;
+  border-radius: 8px;
+  background: #f1f4f2;
+  color: #244b3d;
+  cursor: pointer;
+}
+
+.fiados-modal p {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.fiados-modal label {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fiados-modal input,
+.fiados-modal select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #d9dedb;
+  border-radius: 9px;
+  background: white;
+  color: #193e33;
+}
+
+.fiados-modal input:focus,
+.fiados-modal select:focus {
+  outline: 2px solid #46765f;
+}
+
+/* RESUMO DO PAGAMENTO */
+
+.fiados-resumo-pagamento {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f6f8f6;
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 20px;
+}
+
+.fiados-resumo-pagamento > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.fiados-saldo-restante {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 17px;
+  border-radius: 12px;
+  background: #e8f3eb;
+  color: #244b3d;
+}
+
+.fiados-saldo-restante strong {
+  font-size: 24px;
+}
+
+.fiados-saldo-restante small {
+  font-size: 13px;
+}
+
+/* AÇÕES DOS MODAIS */
+
+.fiados-modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.fiados-modal-acoes button {
+  padding: 12px 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fiados-cancelar {
+  background: white;
+  color: #244b3d;
+  border: 1px solid #d9dedb;
+}
+
+.fiados-confirmar {
+  background: #244b3d;
+  border: none;
+  color: white;
+}
+
+.fiados-confirmar:hover {
+  background: #17382e;
+}
+
+.contas-receber button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* MENSAGENS */
+
+.fiados-sucesso {
+  background: #e1f3e6;
+  color: #23633b;
+  padding: 14px;
+  border-radius: 9px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.fiados-erro {
+  background: #fce8e8;
+  color: #a12b2b;
+  padding: 14px;
+  border-radius: 9px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+  .contas-receber {
+    padding: 18px;
+  }
+
+  .fiados-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .contas-receber {
+    padding: 14px;
+  }
+
+  .fiados-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .fiados-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fiados-pesquisa {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .fiados-filtros select {
+    width: 100%;
+  }
+
+  .fiados-modal {
+    padding: 20px;
+  }
+
+  .fiados-modal-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .fiados-modal-acoes button {
+    width: 100%;
+  }
+
+  .fiados-cabecalho h2 {
+    font-size: 18px;
+  }
+
+  .fiados-indicador strong {
+    font-size: 20px;
+  }
+}
+
+@media print {
+  .contas-receber {
+    display: none;
+  }
+}

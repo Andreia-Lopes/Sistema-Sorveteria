@@ -1,0 +1,318 @@
+/* PREVISÃO METEOROLÓGICA */
+
+.previsao-tempo {
+  background: #fff;
+  border: 1px solid #6e4d0a;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 20px 0;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: #193e33;
+}
+
+.previsao-tempo *,
+.previsao-tempo *::before,
+.previsao-tempo *::after {
+  box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.clima-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.clima-cabecalho h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #977507;
+}
+
+.clima-cabecalho p {
+  margin: 6px 0 0;
+  color: #727b77;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.clima-localizacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #edf5ef;
+  color: #28513e;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* PREVISÃO DOS DIAS */
+
+.clima-dias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.clima-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f7f9f7;
+  border: 1px solid #e7ede8;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.clima-dia:first-child {
+  background: #edf5ef;
+  border-color: #d8e9de;
+}
+
+.clima-dia-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.clima-dia-topo h3 {
+  margin: 0;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.clima-data {
+  display: block;
+  margin-top: 4px;
+  color: #333131;
+  font-size: 13px;
+}
+
+/* ÍCONES */
+
+.clima-sol {
+  color: #d49c2d;
+}
+
+.clima-nuvem {
+  color: #1e78b4;
+}
+
+.clima-chuva {
+  color: #1666a3;
+}
+
+.clima-tempestade {
+  color: #4c4852;
+}
+
+/* TEMPERATURAS */
+
+.clima-temperaturas {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.clima-temperaturas strong {
+  font-size: 30px;
+  font-weight: 700;
+  color: #4e637e;
+}
+
+.clima-temperaturas span {
+  font-size: 17px;
+  color: #68776e;
+}
+
+.clima-condicao {
+  margin: 0;
+  color: #435e50;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clima-precipitacao {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #38698b;
+}
+
+.clima-precipitacao svg {
+  flex-shrink: 0;
+}
+
+/* RECOMENDAÇÕES */
+
+.clima-recomendacoes {
+  background: #fdf7e8;
+  border: 1px solid #f1e6c7;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.clima-recomendacoes-titulo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #806022;
+}
+
+.clima-recomendacoes-titulo h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.clima-recomendacoes ul {
+  padding-left: 22px;
+  margin: 10px 0 0;
+}
+
+.clima-recomendacoes li {
+  color: #68572f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.clima-recomendacoes li + li {
+  margin-top: 7px;
+}
+
+/* RODAPÉ */
+
+.clima-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  color: #69766d;
+  font-size: 12px;
+}
+
+.clima-rodape a {
+  color: #31664e;
+  text-decoration: underline;
+}
+
+/* CARREGAMENTO */
+
+.clima-carregamento {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 35px 10px;
+  color: #456052;
+  font-size: 14px;
+}
+
+.clima-carregamento svg {
+  animation: girar-clima 1s linear infinite;
+}
+
+@keyframes girar-clima {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TRATAMENTO DE ERROS */
+
+.clima-erro {
+  background: #fcecec;
+  padding: 18px;
+  border-radius: 10px;
+  color: #983b3b;
+  font-size: 14px;
+}
+
+.clima-erro p {
+  margin: 0 0 12px;
+}
+
+.clima-erro button {
+  background: #fff;
+  border: 1px solid #e3bebe;
+  border-radius: 7px;
+  padding: 9px 14px;
+  color: #983b3b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+  .clima-dias {
+    gap: 12px;
+  }
+
+  .clima-dia {
+    padding: 15px;
+  }
+
+  .clima-temperaturas strong {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .previsao-tempo {
+    padding: 18px;
+  }
+
+  .clima-dias {
+    grid-template-columns: 1fr;
+  }
+
+  .clima-dia {
+    padding: 18px;
+  }
+
+  .clima-temperaturas strong {
+    font-size: 28px;
+  }
+
+  .clima-cabecalho h2 {
+    font-size: 18px;
+  }
+
+  .clima-rodape {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clima-carregamento svg {
+    animation: none;
+  }
+}
+
+@media print {
+  .previsao-tempo {
+    display: none;
+  }
+}

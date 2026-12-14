@@ -1,0 +1,324 @@
+/* AJUSTES PARA TABLETS E NOTEBOOKS MENORES */
+
+@media screen and (max-width: 1100px) {
+  .home-layout .home-painel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gestao-layout .gestao-indicadores,
+  .gestao-layout .gestao-resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gestao-layout .gestao-indicador {
+    height: auto;
+    min-height: 140px;
+    max-height: none;
+  }
+
+  .home-layout .home-card-conteudo h2 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* ESTRUTURA COMPARTILHADA DAS PÁGINAS */
+
+@media screen and (max-width: 850px) {
+
+  :is(
+    .home-layout,
+    .gestao-layout,
+    .registrar-venda-layout,
+    .estoqPage,
+    .prodPage,
+    .usuarioPage
+  ) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  :is(
+    .home-layout,
+    .gestao-layout,
+    .registrar-venda-layout,
+    .estoqPage,
+    .prodPage,
+    .usuarioPage
+  ) > :is(
+    .home-conteudo,
+    .gestao-conteudo,
+    .registrar-venda-conteudo,
+    .conteudo
+  ) {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+
+  /* SIDEBAR COMPARTILHADA */
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .sidebar .sidebar-marca {
+    padding-left: 0;
+  }
+
+  .sidebar .sidebar-logo {
+    width: 30px;
+    height: 44px;
+  }
+
+  .sidebar .sidebar-menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .sidebar .sidebar-link {
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .sidebar .sidebar-rodape {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding-top: 12px;
+  }
+
+  .sidebar .sidebar-sair {
+    width: auto;
+  }
+
+
+  /* CABEÇALHOS */
+
+  .home-cabecalho,
+  .gestao-cabecalho,
+  .registrar-venda-cabecalho {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .temporizador {
+    max-width: 100%;
+  }
+
+
+  /* PRODUTOS E ESTOQUE */
+
+  :is(.prodPage, .estoqPage) .pesquisa {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  :is(.prodPage, .estoqPage) .pesquisa input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  :is(.prodPage, .estoqPage) .catalogo {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+
+  :is(.prodPage, .estoqPage) .tabelaProdutos {
+    min-width: 650px;
+  }
+
+  .cabecalhoCatalogo {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+
+  /* TABELAS */
+
+  .home-tabela-container,
+  .despesas-tabela-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .home-vendas .home-tabela {
+    min-width: 550px;
+  }
+
+  .gestao-despesas .despesas-tabela {
+    min-width: 420px;
+  }
+
+
+  /* LOGIN */
+
+  .pagina {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina .logoSorv {
+    padding: 24px;
+  }
+
+  .pagina .logoSorv .textoLogin {
+    min-height: 150px;
+    margin: 0;
+    padding: 16px;
+  }
+
+  .pagina .identificacao {
+    padding: 24px;
+  }
+
+  .pagina .formLogin {
+    min-width: 0;
+  }
+
+  .pagina .formLogin input,
+  .pagina .formLogin button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+/* CELULARES */
+
+@media screen and (max-width: 600px) {
+
+  .sidebar .sidebar-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :is(
+    .home-layout,
+    .gestao-layout,
+    .registrar-venda-layout,
+    .estoqPage,
+    .prodPage,
+    .usuarioPage
+  ) > :is(
+    .home-conteudo,
+    .gestao-conteudo,
+    .registrar-venda-conteudo,
+    .conteudo
+  ) {
+    padding: 14px;
+  }
+
+
+  /* PAINEL E GESTÃO */
+
+  .home-layout .home-indicadores,
+  .gestao-layout .gestao-indicadores,
+  .gestao-layout .gestao-resumo,
+  .gestao-layout .relatorio-indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-layout .home-card {
+    height: auto;
+    min-height: 100px;
+  }
+
+  .gestao-layout .gestao-indicador {
+    height: auto;
+    min-height: 120px;
+    max-height: none;
+  }
+
+  .gestao-layout .gestao-relatorio {
+    padding: 15px;
+  }
+
+  .relatorio-filtro {
+    width: 100%;
+  }
+
+  .relatorio-filtro input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .gestao-layout .saldo-detalhes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gestao-layout .gestao-modal {
+    width: 100%;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .home-layout .grafico-barras {
+    gap: 4px;
+  }
+
+
+  /* VENDAS */
+
+  .registrar-venda-layout .venda-grade-produtos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .registrar-venda-layout .registrar-venda-conteudo {
+    height: auto;
+    overflow: visible;
+  }
+
+
+  /* PERFIL DO USUÁRIO */
+
+  .usuarioPage .dadosGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .usuarioPage .dado {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .usuarioPage .perfilUsuario {
+    flex-wrap: wrap;
+  }
+
+  .usuarioPage .gerenciamentoUsuarios {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+
+
+  /* LOGIN */
+
+  .pagina .formLogin h2 {
+    font-size: 2rem;
+  }
+
+  .pagina .formLogin h5 {
+    margin-top: 24px;
+  }
+}

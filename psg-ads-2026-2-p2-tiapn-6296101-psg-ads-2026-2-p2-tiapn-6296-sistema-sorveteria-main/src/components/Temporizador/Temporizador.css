@@ -1,0 +1,78 @@
+.temporizador {
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 12px;
+    background-color: #eff3eb;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.temporizador-titulo {
+    font-size: 13px;
+    color: #748078;
+}
+
+.temporizador-tempo {
+    margin: 3px 0 6px;
+    font-variant-numeric: tabular-nums;
+    font-family: 'Arial', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #173b31;
+}
+
+.temporizador-botoes {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.temporizador-botoes button {
+    flex: 1;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 7px;
+    background-color: #073b2d;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.temporizador-botoes button:hover {
+    background-color: #173b31;
+}
+
+.temporizador-aviso {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #b45309;
+}
+.temporizador-botoes button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Temporizador nos cabeçalhos */
+header.cabecalho-com-temporizador {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) auto minmax(0, 1fr);
+    grid-template-rows: min-content 1fr;
+    align-items: start;
+    column-gap: 24px;
+}
+
+.cabecalho-com-temporizador > .temporizador {
+    grid-area: 1 / 2 / span 2;
+}
+
+
+@media (max-width: 850px) {
+    header.cabecalho-com-temporizador {
+        display: block;
+    }
+
+    .cabecalho-com-temporizador > .temporizador {
+        margin-top: 12px;
+    }
+}

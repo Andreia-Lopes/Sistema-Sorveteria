@@ -1,0 +1,126 @@
+.modal {
+    background-color: #fff;
+    padding: 25px 28px;
+    border-radius: 15px;
+    width: min(90vw, 544px);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.fundoModal {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: #00000066;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+.modalTopo {
+    display: flex;
+    justify-content: space-between;
+}
+.modalTopo h2 {
+    margin: 0 0 5px;
+    color: #173b31;
+    font-size: 27px;
+}
+.modalTopo p {
+    margin: 0;
+    color: #748078;
+    font-size: 13px;
+}
+.fecharModal {
+    background: none;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: #173b31;
+}
+.formModal h3 {
+    color: #173b31;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+.camposGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.campo label {
+    color: #263b33;
+    font-size: 12px;
+    font-weight: 600;
+}
+.campo input, .campo select, .campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #dce2dc;
+    border-radius: 8px;
+    font-size: 12px;
+    background-color: white;
+}
+.campo input:disabled {
+    background-color: #f0f3ec;
+}
+
+.campo textarea {
+    min-height: 45px;
+}
+
+.campoCompleto {
+    grid-column: 1 / -1;
+}
+.tresColunas {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.divisoria {
+    border-top: 1px solid #e7ebe4;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.opcoesStatus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.opcoesStatus label {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #dce2dc;
+    border-radius: 9px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.opcoesStatus input {
+    accent-color: #173b31;
+}
+.botoesModal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.botoesModal button {
+    padding: 11px 20px;
+    border-radius: 9px;
+    border: 1px solid #dce2dc;
+    background-color: white;
+    cursor: pointer;
+}
+.botoesModal .botaoSalvar {
+    background-color: #073b2d;
+    color: white;
+    border: none;
+}

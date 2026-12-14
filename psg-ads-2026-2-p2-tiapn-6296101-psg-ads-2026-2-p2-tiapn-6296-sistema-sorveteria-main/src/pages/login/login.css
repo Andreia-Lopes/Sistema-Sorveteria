@@ -1,0 +1,91 @@
+.pagina {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background: #DDDDDB;
+}
+.logoSorv {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+    background-color: #F9F5ED;
+    color: #0F352D;
+    padding: 40px;
+}
+.logoSorv div{
+    display: flex;
+    align-items: start;
+     gap: 12px;
+    margin-bottom: 12px;
+}
+.logoSorv .textoLogin {
+    margin: 0 -28px -20px;
+    padding-inline: 28px;
+    position: relative;
+    isolation: isolate;
+    --imagem-login: url('../../assets/imgs/fundoLogin-hd.png');
+    background: var(--imagem-login) center top / cover no-repeat;
+    font-family: Georgia, serif;
+}
+.identificacao {
+    display: grid;
+    place-items: center;
+    background: #fbfaf6;
+    padding: 40px;
+}
+.formLogin {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    max-width: 450px;
+    color: #17372f;
+}
+.formLogin h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 2.6rem;
+}
+.formLogin p, .formLogin h5 {
+    margin: 0;
+    color: #77777d;
+}
+.formLogin h5 {
+    margin-top: 60px;
+    text-align: center;
+}
+.formLogin input, .formLogin button {
+    height: 60px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+.formLogin input {
+    border: 2px solid #dcdcdc;
+}
+.formLogin button {
+    border: none;
+    background: #17372f;
+    color: #fff;
+    cursor: pointer;
+}
+.erro {
+    color: #BB1C3A;
+}
+@media (min-width: 1000px) {
+    .pagina {
+        grid-template-columns: 61.5% minmax(0, 1fr);
+    }
+    .logoSorv .textoLogin {
+        background: none;
+    }
+    .logoSorv .textoLogin::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin-inline: auto;
+        z-index: -1;
+        width: calc(50vw - 24px);
+        background: var(--imagem-login) center top / cover no-repeat;
+    }
+}

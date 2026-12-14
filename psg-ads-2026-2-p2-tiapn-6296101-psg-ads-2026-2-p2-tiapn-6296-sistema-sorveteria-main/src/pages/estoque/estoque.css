@@ -1,0 +1,280 @@
+.estoqPage{
+    display: flex;
+    min-height: 100vh;
+    background-color: #faf9f6;
+    font-family: Arial, sans-serif;
+}
+.conteudo {
+    flex: 1;
+    padding: 32px;
+    box-sizing: border-box;
+}
+.cabecalho h1{
+    display: block;
+    padding-left: 32px;
+    padding-top: 32px;
+    margin: 0 0 8px;
+    color: #173b31;
+    font-size: 32px;
+    font-weight: 600;
+}
+.cabecalho p{
+    display: block;
+    padding-left: 32px;
+    margin: 0;
+    color: #748078;
+    font-size: 14px;
+}
+.pesquisa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 20px;
+}
+.pesquisa input {
+    padding: 10px;
+    width: 440px;
+    border: 1px solid #E7EBE4;
+    border-radius: 10px;
+}
+.estoqueCatalogo {
+    margin-top: 30px;
+}
+.tabelaEstoque thead tr, .tabelaEstoque tbody tr {
+    grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr 1.1fr 0.7fr;
+}
+.tabelaEstoque td {
+    padding: 12px 10px;
+}
+.tabelaEstoque .produtoInfo small {
+    display: block;
+    color: #929C95;
+    font-size: 10px;
+    margin-top: 3px;
+}
+.quantidadeEstoque {
+    font-weight: 600;
+    color: #263b33;
+}
+
+.estoqPage .cabecalho > h1 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .estoqPage .cabecalho > h1 {
+    font-size: 29px;
+  }
+}
+
+
+/* Alinhamento do cabeçalho */
+@media screen {
+  .estoqPage > .conteudo {
+    padding-top: 24px;
+    padding-inline: 30px;
+  }
+
+  .estoqPage .cabecalho > h1 {
+    padding: 0;
+    line-height: 1.2;
+  }
+
+  .estoqPage .cabecalho > p {
+    grid-area: 2 / 1;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 850px) {
+    .estoqPage > .conteudo {
+      padding-inline: 20px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .estoqPage > .conteudo {
+      padding-top: 20px;
+      padding-inline: 14px;
+    }
+  }
+}
+
+.acoesInsumo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.acoesInsumo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #dce2dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #173b31;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.acoesInsumo button:hover {
+  background: #edf3ee;
+  border-color: #9caf9e;
+}
+
+.acoesInsumo button:last-child {
+  color: #a12d2d;
+  border-color: #ecd2d2;
+}
+
+.acoesInsumo button:last-child:hover {
+  background: #fff1f1;
+  border-color: #d99;
+}
+
+.acoesInsumo button:focus-visible {
+  outline: 2px solid #173b31;
+  outline-offset: 2px;
+}
+
+/* Confirmação personalizada ao desativar um insumo */
+.modalConfirmacao {
+  width: min(90vw, 430px);
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.confirmacaoIcone {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f8e9e6;
+  color: #a34336;
+}
+
+.modalConfirmacao h2 {
+  margin: 0;
+  color: #173b31;
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.modalConfirmacao p {
+  margin: 0;
+  color: #64736a;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modalConfirmacao p strong {
+  color: #173b31;
+}
+
+.modalConfirmacao .erroConfirmacao {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #a12d2d;
+}
+
+.botoesConfirmacao {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.botoesConfirmacao button {
+  padding: 10px 16px;
+  border: 1px solid #dce2dc;
+  border-radius: 9px;
+  background: #fff;
+  color: #173b31;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botoesConfirmacao button:hover:not(:disabled) {
+  background: #edf3ee;
+}
+
+.botoesConfirmacao .botaoDesativar {
+  border-color: #a34336;
+  background: #a34336;
+  color: #fff;
+}
+
+.botoesConfirmacao .botaoDesativar:hover:not(:disabled) {
+  background: #87372d;
+}
+
+.botoesConfirmacao button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 480px) {
+  .botoesConfirmacao {
+    flex-direction: column-reverse;
+  }
+
+  .botoesConfirmacao button {
+    width: 100%;
+  }
+}
+
+/* Acrescente ao final de src/pages/estoque/estoque.css */
+.campoStatusInsumo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #dce6dd;
+  border-radius: 12px;
+  background: #f5f8f2;
+  color: #173b31;
+  cursor: pointer;
+}
+
+.campoStatusInsumo input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: #0b4939;
+  flex: 0 0 auto;
+}
+
+.campoStatusInsumo span,
+.campoStatusInsumo small {
+  display: block;
+}
+
+.campoStatusInsumo small {
+  margin-top: 4px;
+  color: #66766d;
+  line-height: 1.4;
+}
+
+.formModal .campo input:disabled {
+  color: #7b847f;
+  background: #eef0ec;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+

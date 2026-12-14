@@ -1,0 +1,661 @@
+/* Estrutura principal */ .home-layout {
+  display: flex;
+  min-height: 100dvh;
+  background-color: #faf9f6;
+  font-family: Arial, sans-serif;
+}
+.home-layout *,
+.home-layout *::before,
+.home-layout *::after {
+  box-sizing: border-box;
+}
+.home-conteudo {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 30px;
+}
+/* Cabeçalho */ .home-cabecalho {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.home-apresentacao h1 {
+  margin: 0 0 8px;
+  color: #173b31;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.home-apresentacao p {
+  margin: 0;
+  color: #777980;
+  font-size: 13px;
+  line-height: 1.5;
+}
+/* BOTÃO REGISTRAR VENDA */ .home-registrar-venda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background-color: #173b31;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+.home-registrar-venda:hover {
+  background-color: #2f5d4a;
+}
+/* CARDS DE INDICADORES */ .home-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.home-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.home-card:hover {
+  transform: translateY(-2px);
+}
+.home-card-verde {
+  background-color: #e4f1e8;
+}
+.home-card-rosa {
+  background-color: #f9e9eb;
+}
+.home-card-amarelo {
+  position: relative;
+  padding-right: 35px;
+  background-color: #fbf3dd;
+}
+.home-card-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.home-card-verde .home-card-icone {
+  background-color: #c4e3d0;
+  color: #31966a;
+}
+.home-card-rosa .home-card-icone {
+  background-color: #f8ccd4;
+  color: #d95772;
+}
+.home-card-amarelo .home-card-icone {
+  background-color: #ffe5a0;
+  color: #c28b2d;
+}
+.home-card-conteudo {
+  min-width: 0;
+}
+.home-card-conteudo > span {
+  display: block;
+  color: #173b31;
+  font-size: 11px;
+  font-weight: 600;
+}
+.home-card-conteudo h2 {
+  margin: 6px 0 4px;
+  color: #173b31;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.home-card-conteudo p {
+  margin: 0;
+  color: #858780;
+  font-size: 9px;
+  line-height: 1.4;
+}
+.home-card-seta {
+  position: absolute;
+  right: 14px;
+  color: #d99b32;
+}
+/* PAINEL DO GRÁFICO E ESTOQUE */ .home-painel {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.home-bloco {
+  min-width: 0;
+  border-radius: 15px;
+}
+.home-bloco h2 {
+  margin: 0;
+  color: #354b43;
+  font-size: 13px;
+  font-weight: 700;
+}
+/* GRÁFICO */ .home-grafico {
+  padding: 18px;
+  background-color: #fff;
+  border: 1px solid #e9e7e1;
+}
+.grafico-area {
+  display: flex;
+  height: 180px;
+  gap: 12px;
+  margin-top: 30px;
+}
+.grafico-valores {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding-bottom: 20px;
+  color: #858780;
+  font-size: 9px;
+  text-align: right;
+}
+.grafico-conteudo {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.grafico-linhas {
+  position: absolute;
+  inset: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.grafico-linhas span {
+  width: 100%;
+  height: 1px;
+  background-color: #eeeeeb;
+}
+.grafico-barras {
+  justify-content: space-between;
+  gap: 12px;
+}
+.grafico-barra {
+  height: var(--altura-barra);
+}
+/* TOOLTIP DO GRÁFICO */ .grafico-tooltip {
+  position: absolute;
+  bottom: calc(var(--altura-barra) + 8px);
+  left: 50%;
+  transform: translate(-50%, 5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: #173b31;
+  color: #fff;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 5;
+}
+.grafico-dia {
+  color: #858780;
+  font-size: 9px;
+  line-height: 11px;
+  text-align: center;
+}
+/* BARRAS DO GRÁFICO */ .grafico-barras {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+}
+.grafico-coluna {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+.grafico-barra-container {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+.grafico-barra {
+  width: min(65%, 28px);
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background-color: #c4dfce;
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+.grafico-barra:hover {
+  background-color: #75ae8b;
+}
+.grafico-barra.barra-destaque {
+  background-color: #315e4c;
+}
+/* TOOLTIP DO GRÁFICO */ TOOLTIP DO GRÁFICO
+.grafico-tooltip {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 50%;
+  transform: translate(-50%, 5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background-color: #173b31;
+  color: #fff;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 5;
+}
+.grafico-tooltip strong {
+  color: #fff;
+  font-size: 10px;
+}
+.grafico-tooltip span {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.grafico-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #173b31;
+}
+.grafico-coluna:hover .grafico-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.grafico-coluna > span {
+  color: #858780;
+  font-size: 9px;
+}
+/* PRODUTOS COM ESTOQUE BAIXO */ .home-estoque {
+  padding: 15px;
+  background-color: #FFFFFF;
+}
+.home-bloco-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.home-bloco-titulo > a {
+  display: flex;
+  align-items: center;
+  color: #d99b32;
+  text-decoration: none;
+}
+.home-alertas {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.home-alerta-produto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+.produto-imagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.produto-cor-1 {
+  background-color: #e6d3c2;
+  color: #815b43;
+}
+.produto-cor-2 {
+  background-color: #f3cbd1;
+  color: #c65d70;
+}
+.produto-cor-3 {
+  background-color: #d9c4d9;
+  color: #764e75;
+}
+.produto-detalhes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.produto-detalhes strong {
+  color: #354b43;
+  font-size: 11px;
+}
+.produto-detalhes span {
+  color: #d94c64;
+  font-size: 10px;
+}
+.produto-alerta-icone {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: #df304a;
+}
+.home-sem-alertas {
+  padding: 20px 0;
+  color: #777980;
+  font-size: 12px;
+}
+/* TABELA DE VENDAS */ .home-vendas {
+  padding: 18px;
+  background-color: #fff;
+  border: 1px solid #e9e7e1;
+}
+.home-ver-todas {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #173b31 !important;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+.home-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+.home-tabela thead {
+  background-color: #f5f5f2;
+}
+.home-tabela th {
+  padding: 9px 8px;
+  color: #777980;
+  font-size: 10px;
+  font-weight: 600;
+}
+.home-tabela td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eeeeeb;
+  color: #666b66;
+  font-size: 10px;
+}
+.home-tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+.home-tabela-valor {
+  color: #173b31 !important;
+  font-weight: 700;
+}
+/* ACESSIBILIDADE */ .home-conteudo :is(a, button, summary):focus-visible {
+  outline: 2px solid #369865;
+  outline-offset: 4px;
+}
+/* RESPONSIVIDADE */ @media (max-width: 1100px) {
+  .home-card {
+    gap: 10px;
+    padding: 14px;
+  }
+  .home-card-conteudo h2 {
+    font-size: 21px;
+  }
+  .home-painel {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 850px) {
+  .home-conteudo {
+    padding: 24px 20px;
+  }
+  .home-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .home-indicadores,
+.home-painel {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .home-apresentacao h1 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 500px) {
+  .home-conteudo {
+    padding: 20px 14px;
+  }
+  .home-card {
+    min-height: 95px;
+  }
+  .home-grafico,
+  .home-estoque,
+  .home-vendas {
+    padding: 14px;
+  }
+  .grafico-area {
+    gap: 7px;
+  }
+  .home-tabela th,
+  .home-tabela td {
+    padding: 9px 7px;
+  }
+}
+.home-cabecalho > .temporizador {
+  justify-self: center;
+}
+.home-cabecalho > .home-registrar-venda {
+  justify-self: end;
+}
+.home-cabecalho > .home-apresentacao {
+  align-self: start;
+}
+.home-fiado {
+  padding: 18px;
+  margin-top: 16px;
+  background-color: #fff;
+  border: 1px solid #e9e7e1;
+}
+.home-fiado-vazio {
+  padding: 20px !important;
+  color: #858780 !important;
+  text-align: center;
+}
+/* RESPONSIVIDADE - TABLETS */
+@media (max-width: 1050px) {
+  .home-layout .home-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-layout .home-card-amarelo {
+    grid-column: 1 / -1;
+  }
+
+  .home-layout .home-painel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-layout .home-card-conteudo h2 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* RESPONSIVIDADE - MENU E CONTEÚDO */
+@media (max-width: 850px) {
+  .home-layout {
+    flex-direction: column;
+  }
+
+  .home-layout .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .home-layout .sidebar-marca {
+    padding-left: 0;
+  }
+
+  .home-layout .sidebar-logo {
+    width: 30px;
+    height: 44px;
+  }
+
+  .home-layout .sidebar-menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .home-layout .sidebar-link {
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .home-layout .sidebar-rodape {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 0;
+    padding-top: 12px;
+    gap: 12px;
+  }
+
+  .home-layout .sidebar-sair {
+    width: auto;
+  }
+
+  .home-layout .home-conteudo {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .home-layout .home-cabecalho {
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .home-layout .temporizador {
+    width: 100%;
+  }
+
+  .home-layout .home-registrar-venda {
+    width: 100%;
+  }
+}
+
+/* RESPONSIVIDADE - CELULARES */
+@media (max-width: 600px) {
+  .home-layout .sidebar-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-layout .home-conteudo {
+    padding: 16px;
+  }
+
+  .home-layout .home-indicadores {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .home-layout .home-card {
+    min-height: 100px;
+    height: auto;
+  }
+
+  .home-layout .home-apresentacao h1 {
+    font-size: 28px;
+  }
+
+  .home-layout .home-bloco {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-layout .grafico-area {
+    height: 180px;
+    gap: 6px;
+  }
+
+  .home-layout .grafico-barras {
+    gap: 4px;
+  }
+
+  .home-layout .grafico-barra {
+    width: 65%;
+  }
+
+  .home-layout .home-tabela-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .home-layout .home-vendas .home-tabela {
+    min-width: 550px;
+  }
+
+  .home-layout .home-fiado .home-tabela {
+    min-width: 320px;
+  }
+
+  .home-layout .home-bloco-titulo {
+    flex-wrap: wrap;
+  }
+}
