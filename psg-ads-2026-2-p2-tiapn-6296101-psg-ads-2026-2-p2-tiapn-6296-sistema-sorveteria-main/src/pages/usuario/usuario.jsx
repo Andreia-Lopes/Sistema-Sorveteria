@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { UserRound, LogOut, Pencil, UserPlus, X } from 'lucide-react';
 import Sidebar from '../../components/Sidebar/Sidebar';
 import './usuario.css';
+const API = import.meta.env.VITE_API_URL;
 
 function formatarFuncionario(funcionario) {
     return {
@@ -42,7 +43,7 @@ function Usuario() {
     useEffect(() => {
         async function carregarFuncionarios() {
             try {
-                const resposta = await fetch('http://localhost:3000/api/funcionarios', {
+                const resposta = await fetch(`${API}/api/funcionarios`, {
                     headers: {
                         'Authorization': `Bearer ${localStorage.getItem('token')}`
                     }
@@ -153,8 +154,8 @@ function Usuario() {
         {
             const resposta = await fetch(
                 usuarioEditando
-                    ? `http://localhost:3000/api/funcionarios/${usuarioEditando.id_funcionario}`
-                    : 'http://localhost:3000/api/funcionarios',
+                    ? `${API}/api/funcionarios/${usuarioEditando.id_funcionario}`
+                    : `${API}/api/funcionarios`,
                 {
                     method: usuarioEditando ? 'PUT' : 'POST',
                     headers: {

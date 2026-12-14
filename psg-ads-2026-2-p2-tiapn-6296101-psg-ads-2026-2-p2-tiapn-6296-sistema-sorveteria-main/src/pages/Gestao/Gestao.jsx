@@ -17,7 +17,7 @@ import Sidebar from "../../components/Sidebar/Sidebar";
 
 import "./Gestao.css";
 
-const API = "http://localhost:3000/api/financeiro";
+const API = `${import.meta.env.VITE_API_URL}/api/financeiro`;
 
 function dataISO(data) {
   const ano = data.getFullYear();

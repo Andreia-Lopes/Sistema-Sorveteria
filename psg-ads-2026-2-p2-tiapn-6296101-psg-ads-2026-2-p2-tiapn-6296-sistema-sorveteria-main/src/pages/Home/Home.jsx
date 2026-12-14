@@ -18,7 +18,7 @@ import "./Home.css";
 
 import { produtos } from "./homeData";
 
-const API = "http://localhost:3000/api/financeiro";
+const API = `${import.meta.env.VITE_API_URL}/api/financeiro`;
 
 // Formata a data para as consultas ao backend
 function dataISO(data) {
