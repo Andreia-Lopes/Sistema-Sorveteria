@@ -1,3 +1,4 @@
+
 // Coordenadas de Belo Horizonte
 const LATITUDE = -19.9167;
 const LONGITUDE = -43.9345;
@@ -5,6 +6,7 @@ const LONGITUDE = -43.9345;
 // Armazena temporariamente a previsão
 let previsaoSalva = null;
 let ultimaConsulta = 0;
+let limiteAtingidoAte = 0;
 
 const TEMPO_CACHE = 30 * 60 * 1000;
 
@@ -95,6 +97,17 @@ async function consultarPrevisao() {
     return previsaoSalva;
   }
 
+  // Evita novas consultas quando o limite diário foi atingido
+  if (agora < limiteAtingidoAte) {
+    if (previsaoSalva) {
+      return previsaoSalva;
+    }
+
+    throw new Error(
+      "Limite diário da API meteorológica atingido. Tente novamente amanhã.",
+    );
+  }
+
   const parametros = new URLSearchParams({
     latitude: String(LATITUDE),
     longitude: String(LONGITUDE),
@@ -117,12 +130,24 @@ async function consultarPrevisao() {
   });
 
   if (!resposta.ok) {
-  const detalhe = await resposta.text();
+    if (resposta.status === 429) {
+      limiteAtingidoAte = Date.now() + 24 * 60 * 60 * 1000;
 
-  throw new Error(
-    `Open-Meteo respondeu HTTP ${resposta.status}: ${detalhe}`,
-  );
-}
+      if (previsaoSalva) {
+        return previsaoSalva;
+      }
+
+      throw new Error(
+        "Limite diário da API meteorológica atingido. Tente novamente amanhã.",
+      );
+    }
+
+    const detalhe = await resposta.text();
+
+    throw new Error(
+      `Open-Meteo respondeu HTTP ${resposta.status}: ${detalhe}`,
+    );
+  }
 
   const dados = await resposta.json();
 
